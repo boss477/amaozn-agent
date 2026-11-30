@@ -2,13 +2,13 @@
 
 Confirm the official event rules, title, deadline, and upload fields before submitting.
 
-## Abstract (about 170 words; 500-word maximum)
+## Abstract (about 280 words; 500-word maximum)
 
-ShopAhead is a rules-first shopping agent for requests that arrive one word at a time. It starts interpreting the request immediately, normalizes product categories, colors, sizes, brands, and budgets, and updates its understanding when a shopper changes their mind. For example, it can map “2k” and “two thousand” to the same budget, understand Hindi-English color terms, and treat “black, no, white” as a correction to white.
+ShopAhead is a rules-first shopping agent for requests that arrive one word at a time. It starts interpreting the request immediately, normalizes product categories, colors, sizes, brands, and budgets, and updates its understanding when a shopper changes their mind. For example, it maps “2k” and “two thousand” to the same budget, understands Hindi-English color terms, and treats “black, no, white” as a correction to white. The intended impact is faster, more reliable shopping: on the provided development set, ShopAhead reached 100% final accuracy versus 52.7% for the starter baseline, while using 1.00 search per request versus 1.53.
 
 The agent performs one counted catalogue search, then narrows its candidate set locally as new words arrive. It does not show a product simply because one candidate happens to match an incomplete request. Its commit gate weighs the expected benefit of an early recommendation against the evaluator’s penalty for a wrong one; when the evidence is weak or a correction is underway, it waits. A final full-request check selects the answer.
 
-ShopAhead uses deterministic normalization and a revision-aware slot ledger rather than depending on a large model. On the provided 300-request development set, it achieved 100% final accuracy with zero wrong commits and one search per request. A request-level held-out experiment improved the gate score from 40.2 to 41.2 without wrong commits. These are development results, not a claim about the hidden evaluation set.
+ShopAhead uses deterministic normalization and a revision-aware slot ledger rather than depending on a large model. Its economics-based commit gate waits when the expected benefit of earliness does not justify the risk of a wrong product. On the 300-request development set, it scored 41.3 with zero wrong commits, one search per request, and 2.2% average earliness. A 48-request held-out split scored 41.2 with zero wrong commits; this is still development data, not the hidden evaluation set. The current local prototype makes no paid model or external-search calls, so its estimated API cost is ₹0 per request; this excludes electricity, development time, and any future hosting costs.
 
 ## Three-minute demo video outline
 
@@ -33,6 +33,9 @@ python demo_server.py
 ## Before submission
 
 - Check official eligibility, team-size limits, challenge track, rules, and deadline.
-- Confirm whether the event requires a specific repository URL, video host, abstract format, or additional files.
+- The user reports Rezolve Labs sponsorship ended; this draft and architecture use local catalogue search and no Rezolve dependency. Follow the updated event rules if they change.
+- Include `ARCHITECTURE_NOTE.md` in the deliverables.
+- Confirm the event's current upload fields and repository/video link format.
 - Record the demo from the tested local UI and verify audio, screen readability, and the final runtime.
-- Re-run the tests and evaluator; include the generated dev result log with the repository.
+- Re-run the tests and evaluator; include `phase1-5-results-final.jsonl` with the repository.
+- Put the abstract, architecture note, demo video, repository link, and dev results together in one Google Drive folder, then submit that folder through the portal as Team Leader.

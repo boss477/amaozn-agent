@@ -24,7 +24,8 @@ wait/commit decision, and the product selected at commit. Press **Finish request
 final selection if the gate waited.
 
 See [SUBMISSION_DRAFT.md](SUBMISSION_DRAFT.md) for an abstract draft, a timed demo outline,
-reproduction commands, and a pre-submission checklist.
+reproduction commands, and a pre-submission checklist. [ARCHITECTURE_NOTE.md](ARCHITECTURE_NOTE.md)
+documents the request flow, commit gate, evaluation evidence, and prototype cost assumptions.
 
 ## What's in the kit
 

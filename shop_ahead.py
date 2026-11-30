@@ -336,8 +336,8 @@ class Agent:
         # The candidate must be uniquely determined by the current explicit constraints.
         # Corrections make the state unstable, so wait through those requests.
         out = {"filters": filters, "confidence": round(confidence, 3)}
-        # The dev set showed that late unique guesses frequently precede a correction or
-        # another constraint, while unique matches by word 7 were reliable. Estimate the
+        # The dev split showed that late unique guesses frequently precede a correction or
+        # another constraint. Estimate the
         # final request length conservatively, then compare the expected score of committing
         # now with waiting for the final answer. One early commit maximum limits downside.
         expected_total = max(14, len(self.words) + 4)
