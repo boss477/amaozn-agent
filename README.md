@@ -18,9 +18,10 @@ python tune_gate.py                        # train/held-out commit-gate check
 python demo_server.py                      # open http://127.0.0.1:8000
 ```
 
-The local demo streams each word through the same `Agent` used by the evaluator. It shows
-the current normalized slots, remaining candidate count, confidence, wait/commit decision,
-and the product selected at commit (or at the end if the gate waits).
+The local demo processes each completed word as it is typed through the same `Agent` used by
+the evaluator. It shows the current normalized slots, remaining candidate count, confidence,
+wait/commit decision, and the product selected at commit. Press **Finish request** to see the
+final selection if the gate waited.
 
 ## What's in the kit
 

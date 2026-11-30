@@ -60,7 +60,7 @@ Command: `python evaluate.py --agent shop_ahead.py --log phase1-5-results-final.
 ## Automated tests and interactive demo
 
 - `tests/test_normalizer.py` covers `2k`, “two thousand,” “dhai hazaar,” Hindi-English colors, “black, no, white,” and late size, brand, and budget revisions.
-- `demo_server.py` and `demo.html` provide a dependency-free local UI. Start it with `python demo_server.py`, then open `http://127.0.0.1:8000`. It streams request words and displays current slots, candidate count, confidence, gate decision, and the chosen product.
+- `demo_server.py` and `demo.html` provide a dependency-free local UI. Start it with `python demo_server.py`, then open `http://127.0.0.1:8000`. As each completed word is typed, it updates current slots, candidate count, confidence, gate decision, and the committed product. **Finish request** returns the final product if the gate waited.
 - Run checks with `python -m unittest discover -s tests -v`, `python tune_gate.py`, and `python evaluate.py --agent shop_ahead.py`.
 
 ## Current limitation
