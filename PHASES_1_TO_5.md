@@ -39,23 +39,30 @@ The gate estimates the value of committing now over waiting:
 
 `commit advantage = p(correct) × 0.6 × estimated early share − (1 − p(correct))`
 
-It commits only when the current constraints identify one product, at least four slots are filled, the request has not signaled a correction, the slot state has had a word to settle, and the estimated advantage is positive. The dev-tuned policy limits early commits to the first seven words. It is deliberately conservative because the evaluator deducts heavily for wrong commits.
+It commits only when the current constraints identify one product, at least four slots are filled, the request has not signaled a correction, the slot state has had a word to settle, and the estimated advantage is positive. The initial policy limited early commits to the first seven words. A fixed request-level SHA-256 split (252 train / 48 held out) selected an eight-word limit: training score improved from 40.9 to 41.4 with zero wrong commits, and held-out score improved from 40.2 to 41.2 with zero wrong commits. The deployed default is now eight words. `tune_gate.py` recreates this split and selects thresholds using training requests only.
 
 ## Phase 5 — Dev evaluation
 
-Ran the official evaluator on all 300 dev requests with baseline comparison and saved per-request output to `ps1-anticipatory-commerce/phase1-5-results-final.jsonl`.
+Ran the official evaluator on all 300 dev requests with baseline comparison and saved per-request output to `phase1-5-results-final.jsonl`.
 
 | Metric | ShopAhead | Starter baseline |
 | --- | ---: | ---: |
 | Accuracy | 100.0% | 52.7% |
-| Score | 40.8 | 20.0 |
+| Score | 41.3 | 20.0 |
 | Wrong commits | 0 | 0 |
+| Earliness | 2.2% | 0.0% |
 | Searches per request | 1.00 | 1.53 |
 | Wasted searches per request | 0.00 | 0.53 |
 | Filter accuracy (category, colour, size, brand, budget) | 100% each | not reported |
 
 Command: `python evaluate.py --agent shop_ahead.py --log phase1-5-results-final.jsonl`
 
+## Automated tests and interactive demo
+
+- `tests/test_normalizer.py` covers `2k`, “two thousand,” “dhai hazaar,” Hindi-English colors, “black, no, white,” and late size, brand, and budget revisions.
+- `demo_server.py` and `demo.html` provide a dependency-free local UI. Start it with `python demo_server.py`, then open `http://127.0.0.1:8000`. It streams request words and displays current slots, candidate count, confidence, gate decision, and the chosen product.
+- Run checks with `python -m unittest discover -s tests -v`, `python tune_gate.py`, and `python evaluate.py --agent shop_ahead.py`.
+
 ## Current limitation
 
-The gate prioritizes zero wrong commits on the dev set, so average earliness is only 1.3% of a request. The hidden set has different wording and has not been available for evaluation; the dev score does not guarantee the hidden-set score.
+The gate remains cautious: held-out earliness is 2.0% of a request. The hidden set has different wording and has not been available for evaluation; the dev score does not guarantee the hidden-set score.

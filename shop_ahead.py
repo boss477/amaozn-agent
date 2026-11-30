@@ -253,8 +253,11 @@ def parse_filters(text: str, brand_aliases: Dict[str, Iterable[str]]) -> Dict[st
 class Agent:
     """Anticipatory agent with explicit slot normalization and a conservative commit gate."""
 
-    def __init__(self, tools):
+    def __init__(self, tools, gate_config=None):
         self.tools = tools
+        self.gate_config = {"max_words": 8, "min_confidence": 0.97}
+        if gate_config:
+            self.gate_config.update(gate_config)
         catalogue = load_catalogue()
         brands = sorted({p["brand"] for p in catalogue if p.get("brand")}, key=len, reverse=True)
         self.brand_aliases = {brand: (brand,) for brand in brands}
@@ -342,9 +345,9 @@ class Agent:
         p_stable = confidence
         commit_delta = p_stable * 0.6 * early_share_estimate - (1.0 - p_stable)
         if (not self.committed_early and len(candidates) == 1 and filled >= 4
-                and not self.had_correction and len(self.words) <= 7
+                and not self.had_correction and len(self.words) <= self.gate_config["max_words"]
                 and len(self.words) > self.last_filter_change_at
-                and confidence >= 0.97 and commit_delta > 0):
+                and confidence >= self.gate_config["min_confidence"] and commit_delta > 0):
             out["commit"] = candidates[0]["product_id"]
             self.committed_early = True
         return out

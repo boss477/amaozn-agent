@@ -13,7 +13,14 @@ Python 3.9 or later, standard library only. Nothing to install.
 python evaluate.py                         # score the baseline on dev.jsonl
 python evaluate.py --agent my_agent.py     # score your agent
 python search.py white Pacevo sneakers     # try the local search
+python -m unittest discover -s tests -v    # normalizer/correction regression tests
+python tune_gate.py                        # train/held-out commit-gate check
+python demo_server.py                      # open http://127.0.0.1:8000
 ```
+
+The local demo streams each word through the same `Agent` used by the evaluator. It shows
+the current normalized slots, remaining candidate count, confidence, wait/commit decision,
+and the product selected at commit (or at the end if the gate waits).
 
 ## What's in the kit
 
