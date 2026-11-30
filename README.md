@@ -23,6 +23,9 @@ the evaluator. It shows the current normalized slots, remaining candidate count,
 wait/commit decision, and the product selected at commit. Press **Finish request** to see the
 final selection if the gate waited.
 
+See [SUBMISSION_DRAFT.md](SUBMISSION_DRAFT.md) for an abstract draft, a timed demo outline,
+reproduction commands, and a pre-submission checklist.
+
 ## What's in the kit
 
 | File | What it is |
